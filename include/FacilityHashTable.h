@@ -22,6 +22,8 @@
             bool LoadFacilities(string fileName);       // read facilities into hashmap from file
             bool CheckBuildings(string bld);            // check if building exists
             void LoadBuildings(list<string> l);         // read buildings from a pre-existing list of strings
+            void SearchByName(string n);                // linear search by name, displays multiple matching results
+            void SearchByCategory(string c);            // linear search by category, displays multiple matching results
         private:
             vector<list<Facility>> table;
             int collisions;
