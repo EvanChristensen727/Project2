@@ -1,5 +1,6 @@
 .vscode/
 *.exe
 *.out
+*.o
 test_data/
 *.bat
