@@ -289,7 +289,7 @@ void FacilityHashTable::LoadBuildings(list<string> l) //relatively simple, hard 
 
 void FacilityHashTable::SearchByName(string n) //the mother of all reused code
 {
-    cout << "All facilities with name \"" << n << "\":\n";  
+    cout << "All facilities with name \"" << n << "\":\n" << endl;  
     bool equal = false;
     int count = 0;
     for (int i = 0; i < HASHTABLE_SIZE; i++)
@@ -334,7 +334,7 @@ void FacilityHashTable::SearchByName(string n) //the mother of all reused code
 
 void FacilityHashTable::SearchByCategory(string c) //the aunt of all reused code
 {
-    cout << "All facilities under the category \"" << c << "\":\n";  
+    cout << "All facilities under the category \"" << c << "\":\n" << endl;  
     bool equal = false;
     int count = 0;
     for (int i = 0; i < HASHTABLE_SIZE; i++)
@@ -365,14 +365,14 @@ void FacilityHashTable::SearchByCategory(string c) //the aunt of all reused code
     }
     if (count > 1)
     {
-        cout << "\n" << count << " matches.\n" << endl;
+        cout << "\n" << count << " matches." << endl;
     }
     else if (count == 1)
     {
-        cout << "\n" << count << " match.\n" << endl;
+        cout << "\n" << count << " match." << endl;
     }
     else
     {
-        cout << "\nNo matches.\n" << endl;
+        cout << "\nNo matches." << endl;
     }
 }

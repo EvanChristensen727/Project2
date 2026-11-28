@@ -71,7 +71,7 @@ int main(int argc, char* argv[]){
         string fCat;
         cout << "Enter facility category:";
         getline(cin, fCat);
-        facilities.SearchByName(fCat);
+        facilities.SearchByCategory(fCat);
         }
         break;
       case 5:
