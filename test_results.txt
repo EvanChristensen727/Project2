@@ -32,6 +32,20 @@ root and non root nodes. Searching for a missing department does not crash. Dupl
 2) Upon receiving an unknown command, the menu simply resets while printing a message saying that the request was unknown. Invalid names are handled gracefully
 for Campus and department commands.
 
-3)
+3)Postorder and level-order traversals; department statistics for an empty tree, a root-only tree, and the sample tree.
+
+	with empty departments.txt: expected output "tree is empty" actual results match, root only expected result University, actual results match. With sample text results match post order traversal. Level-order follws this same pattern with sample text yeilding expeted ordering.
+
+	department statistics
+		(empty): Tree is empty total: 0 leaves: 0 Height: N/A
+		(root only):Department tree stats:
+			Total number of departments 1
+			Numbers of leaves 1
+			Height of Tree 0
+		(sample text):
+			Department tree stats:
+			Total number of departments 7
+			Numbers of leaves 4
+			Height of Tree 2
 
 4) The connectivity report reports all buildings tied with the highest degree as well as any isolated buildings (buildings with a degree of 0)

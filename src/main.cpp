@@ -100,6 +100,12 @@ int main(int argc, char* argv[]){
 		
 		cout << "Enter department name: ";
 		getline(cin, departmentName);
+
+		departmentName = campus_map.trimName(departmentName);
+		if(departmentName.empty()){
+			cout << "Department name is blank" << endl;
+			break;
+		}
 	     
 		if (!department.isEmpty()) {
 			cout << "Enter parent department: ";

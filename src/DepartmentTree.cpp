@@ -49,7 +49,7 @@ bool DepartmentTree::addDepartment(std::string name, std::string parentName){
 }
 
 DepartmentNode* DepartmentTree::SearchTree(std::string name){
-	return SearchTree(root, name);
+	return SearchTree(root, Campus::trimName(name));
 }
 //search function implementation 
 DepartmentNode* DepartmentTree::SearchTree(DepartmentNode* current, std::string name){
@@ -188,10 +188,14 @@ bool DepartmentTree::loadDepartment(std::string fileName){
 	int accepted = 0;
 	inputFile.open(fileName);
 	if(!inputFile.is_open()){
-		std::cout << fileName << " failed to open" << std::endl;
+		std::cout << fileName << " failed to open " << "Departments loaded: " << accepted << " ";
+	std::cout << "Departments rejected: " << rejected << std::endl;;
 		return false;
 	}
 	while(getline(inputFile, line)){
+		if(!line.empty() && line.back() == '\r'){
+			line.pop_back();
+		}
 		std::string departmentName, parentName;
 		line = Campus::trimName(line);
 		std::stringstream ss(line);
@@ -245,7 +249,8 @@ bool DepartmentTree::loadDepartment(std::string fileName){
 			}
 		}
 	}
-	std::cout << "Departments loaded: " << accepted << std::endl;
+	std::cout << fileName << " : ";
+	std::cout << "Departments loaded: " << accepted << " ";
 	std::cout << "Departments rejected: " << rejected << std::endl;
 	return true;
 }
