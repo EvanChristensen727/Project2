@@ -357,11 +357,7 @@ void Campus::printShortestPath(std::string start, std::string end){
         return;
     }
 
-    //In case the start and destination are the same
-    if (trimmedEnd == trimmedStart){
-        std::cout << "The shortest path from \"" << start << "\" to \"" << end << "\" has a distance of 0, as both locations are the same building" << std::endl;
-        return;
-    }
+    
 
     std::unordered_map<std::string, std::pair<int, std::string>> buildings2;
     
@@ -392,6 +388,12 @@ void Campus::printShortestPath(std::string start, std::string end){
         if (!knownEnd){
             std::cout << "Destination building not recognized" << std::endl;
         }
+        return;
+    }
+
+    //In case the start and destination are the same
+    if (trimmedEnd == trimmedStart){
+        std::cout << "The shortest path from \"" << start << "\" to \"" << end << "\" has a distance of 0, as both locations are the same building" << std::endl;
         return;
     }
 
