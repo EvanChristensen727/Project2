@@ -144,12 +144,15 @@ int main(int argc, char* argv[]){
         break;
       case 13:
        //Run postorder traversal
+       department.postorderTraversal();
         break;
       case 14:
         //Level order traversal
+	department.levelOrderTraversal();
         break;
       case 15:
         //Department Statistics
+	department.statistics();
         break;
       case 16:
         //Facility Category Report
