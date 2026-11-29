@@ -33,4 +33,4 @@ CONTRIBUTIONS.txt
 
 .gitignore
 
-To select a folder to load data from, pass the directory relative to the "src" folder (ie to use test_data ./main.exe "../test_data/")
+To select a folder to load data from, pass the directory relative to the "Project2" folder (ie to use test_data ./src/main.exe "./test_data/")

@@ -1,6 +1,10 @@
 Evan Christensen:
     -Owned: Campus.cpp/Campus.h
     -Shared: main.cpp 
+    -Reflection: I was in charge of the Campus class and the relevant main functions, and I believe that my code runs pretty well. I do not think that
+    it is anything that is revolutionary, but it works consistently and you can properly predict how the code will behave, with the functions being pretty
+    intuitive. I also think I had a good amount of helper functions that worked broadly, I remember at one point that the code that returns a copy of the
+    buildings list came in handy for the Facility class so that it could be determined if a building listed in the file existed or not.
 
 Eddie Najera:
     -Owned: Facility.h/Facility.cpp, FacilityHashTable.h/FacilityHashTable.cpp
