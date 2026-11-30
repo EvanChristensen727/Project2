@@ -289,8 +289,10 @@ void FacilityHashTable::LoadBuildings(list<string> l) //relatively simple, hard 
 
 void FacilityHashTable::SearchByName(string n) //the mother of all reused code
 {
-    n = StrTrim(n);
-    cout << "All facilities with name \"" << n << "\":\n" << endl;  
+    string s;
+    s = StrTrim(n);
+    cout << s << n << endl;
+    cout << "All facilities with name \"" << s << "\":\n" << endl;  
     bool equal = false;
     int count = 0;
     for (int i = 0; i < HASHTABLE_SIZE; i++)
@@ -299,12 +301,12 @@ void FacilityHashTable::SearchByName(string n) //the mother of all reused code
         {
             for (list<Facility>::iterator it = table.at(i).begin(); it != table.at(i).end(); it++) //go through potential chains
             {
-                if ((*it).GetFacilityName().length() == n.length()) //save some time doing comparisons
+                if ((*it).GetFacilityName().length() == s.length()) //save some time doing comparisons
                 {
                     equal = true;
                     for (int i = 0; i < (*it).GetFacilityName().length(); i++)
                     {
-                        if (toupper((*it).GetFacilityName()[i]) != toupper(n[i]))
+                        if (toupper((*it).GetFacilityName()[i]) != toupper(s[i]))
                         {
                             equal = false;
                             break; //saves more time on comparisons
@@ -335,8 +337,10 @@ void FacilityHashTable::SearchByName(string n) //the mother of all reused code
 
 void FacilityHashTable::SearchByCategory(string c) //the aunt of all reused code
 {
-    c = StrTrim(c);
-    cout << "All facilities under the category \"" << c << "\":\n" << endl;  
+    string s;
+    s = StrTrim(c);
+    cout << s << c << endl;
+    cout << "All facilities under the category \"" << s << "\":\n" << endl;  
     bool equal = false;
     int count = 0;
     for (int i = 0; i < HASHTABLE_SIZE; i++)
@@ -345,7 +349,7 @@ void FacilityHashTable::SearchByCategory(string c) //the aunt of all reused code
         {
             for (list<Facility>::iterator it = table.at(i).begin(); it != table.at(i).end(); it++) //go through potential chains
             {
-                if ((*it).GetCategory().length() == c.length()) //save some time doing comparisons
+                if ((*it).GetCategory().length() == s.length()) //save some time doing comparisons
                 {
                     equal = true;
                     for (int i = 0; i < (*it).GetCategory().length(); i++)
