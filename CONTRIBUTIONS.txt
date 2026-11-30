@@ -9,6 +9,10 @@ Evan Christensen:
 Eddie Najera:
     -Owned: Facility.h/Facility.cpp, FacilityHashTable.h/FacilityHashTable.cpp
     -Shared: main.cpp
+    -Reflection: I was in charge of the facility and the corrosponding hash table for it, and I'm pretty proud that I was able to get it and everything surronding it
+    working and working well. Lots of linear searching is unfortunately used because despite the instant access provided of the hash table, the hash table is only
+    hashed by the facility ID, so I cant use that if I'm searching by name or category, which is a limitation of the hash table in this use case. The code is a little
+    messy, and I think I could have put more comments to explain what's going on, but I believe most of the code is self explainatory.
 
 Blair Rush:
     -Owned DepartmentTree.h/DepartmentName.cpp, DepartmentTree.h/DepartmentTree.cpp
