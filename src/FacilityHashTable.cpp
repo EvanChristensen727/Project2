@@ -2,6 +2,8 @@
 #include <fstream>
 #include <sstream>
 
+using namespace std;
+
 FacilityHashTable::FacilityHashTable()
 {
     table.resize(HASHTABLE_SIZE);
@@ -41,7 +43,7 @@ bool FacilityHashTable::DataInTable(string f, bool c, bool m) //done
     {
         if (m)
         {
-            cout << "ID Not Found" << endl;
+            std::cout << "ID Not Found" << endl;
         }
         return false; //end here
     }
@@ -99,35 +101,32 @@ void FacilityHashTable::AddData(Facility d) //done
         cout << "\"" << d.GetFacilityID() << "\" added to hash table at index " << index << endl;
         totalFacilities++;
         //add to the list of pairs
-        if (SearchByCategory(d.GetCategory(), false))
+        for (list<pair<string,int>>::iterator it = categoryTrack.begin(); it != categoryTrack.end(); it++)
         {
-            for (list<pair<string,int>>::iterator it = categoryTrack.begin(); it != categoryTrack.end(); it++)
+            if ((*it).first.length() == d.GetCategory().length()) //save some time doing comparisons
             {
-                if ((*it).first.length() == d.GetCategory().length()) //save some time doing comparisons
+                equal = true;
+                for (int i = 0; i < (*it).first.length(); i++)
                 {
-                    equal = true;
-                    for (int i = 0; i < (*it).first.length(); i++)
+                    if (toupper((*it).first[i]) != toupper(d.GetCategory()[i]))
                     {
-                        if (toupper((*it).first[i]) != toupper(d.GetCategory()[i]))
-                        {
-                            equal = false;
-                            break; //saves more time on comparisons
-                        }
-                    }
-                    if (equal)
-                    {
-                        (*it).second++;
+                        equal = false;
+                        break; //saves more time on comparisons
                     }
                 }
+                if (equal)
+                {
+                    (*it).second++;
+                    return; //alright cool its added get out
+                }                
             }
         }
-        else
-        {
-            pair<string, int> p;
-            p.first = d.GetCategory();
-            p.second = 1;   
-            categoryTrack.push_back(p);
-        }
+        //if it gets to here, that means the pair isnt in the thing, add it.
+        pair<string, int> p;
+        cout << "hi! 5" << endl;
+        p.first = d.GetCategory();
+        p.second = 1;   
+        categoryTrack.push_back(p);
         return; //end here
     }
     cout << "ERROR: " << d.GetFacilityID() << " already exists in this hash table." << endl;
@@ -442,6 +441,6 @@ void FacilityHashTable::CategoryReport()
         {
             lazyFix = " Facility, ";
         }
-        cout << (*it).first << ": " << (*it).second << lazyFix << ((double)(*it).second / (double)totalFacilities) << "\% of total facilities." << endl;
+        cout << (*it).first << ": " << (*it).second << lazyFix << ((double)((*it).second * 100) / (double)totalFacilities) << "\% of total facilities." << endl;
     }
 }
