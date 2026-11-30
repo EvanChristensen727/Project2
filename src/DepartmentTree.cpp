@@ -49,7 +49,7 @@ bool DepartmentTree::addDepartment(std::string name, std::string parentName){
 }
 
 DepartmentNode* DepartmentTree::SearchTree(std::string name){
-	return SearchTree(root, name);
+	return SearchTree(root, Campus::trimName(name));
 }
 //search function implementation 
 DepartmentNode* DepartmentTree::SearchTree(DepartmentNode* current, std::string name){
@@ -119,6 +119,43 @@ void DepartmentTree::preorderTraversal(DepartmentNode* current){
 		preorderTraversal(child);
 	}
 }
+//postorder
+void DepartmentTree::postorderTraversal(){
+	if(root == nullptr){
+		std::cout <<"Tree is empty" << std::endl;
+		return;
+	}
+	postorderTraversal(root);
+}
+
+void DepartmentTree::levelOrderTraversal(){
+	std::queue<DepartmentNode*> traverse;
+	if (root == nullptr){
+		std::cout <<"Tree is empty" << std::endl;
+		return;
+	}
+	traverse.push(root);
+	while(!traverse.empty()){
+		DepartmentNode* current = traverse.front();
+		traverse.pop();
+		std::cout << current->getName() << std::endl;
+		for (DepartmentNode* child : current->getChildren()){
+			traverse.push(child);
+		}
+	}		
+	
+}
+
+void DepartmentTree::postorderTraversal(DepartmentNode* current){
+	if(current == nullptr){
+		return;
+	}
+	for(DepartmentNode* child : current->getChildren()){
+		postorderTraversal(child);
+	}
+	std::cout << current->getName() << std:: endl;
+}
+
 //display current department info
 void DepartmentTree::displayDepartment(DepartmentNode* current){
 	if (current == nullptr){
@@ -151,10 +188,14 @@ bool DepartmentTree::loadDepartment(std::string fileName){
 	int accepted = 0;
 	inputFile.open(fileName);
 	if(!inputFile.is_open()){
-		std::cout << fileName << " failed to open" << std::endl;
+		std::cout << fileName << " failed to open " << "Departments loaded: " << accepted << " ";
+	std::cout << "Departments rejected: " << rejected << std::endl;;
 		return false;
 	}
 	while(getline(inputFile, line)){
+		if(!line.empty() && line.back() == '\r'){
+			line.pop_back();
+		}
 		std::string departmentName, parentName;
 		line = Campus::trimName(line);
 		std::stringstream ss(line);
@@ -208,11 +249,47 @@ bool DepartmentTree::loadDepartment(std::string fileName){
 			}
 		}
 	}
-	std::cout << "Departments loaded: " << accepted << std::endl;
+	std::cout << fileName << " : ";
+	std::cout << "Departments loaded: " << accepted << " ";
 	std::cout << "Departments rejected: " << rejected << std::endl;
 	return true;
 }
 
 bool DepartmentTree::isEmpty() const{
 	return(root == nullptr);
+}
+
+void DepartmentTree::statistics(){
+	int total = 0;
+	int leaves = 0;
+	int height = -1;
+	if (root == nullptr){
+		std::cout << "Tree is empty " << "total: 0 leaves: 0 Height: N/A";
+		return;
+	}
+	std::queue<DepartmentNode*> stats;
+
+	stats.push(root);
+
+	while (!stats.empty()){
+		height++;
+		int levelCount = stats.size();
+		for(int i = 0; i < levelCount; i++){
+			DepartmentNode* current = stats.front();
+			stats.pop();
+			total++;
+
+			if(current->getChildren().empty()){
+				leaves++;
+			}
+
+			for(DepartmentNode* child : current->getChildren()){
+				stats.push(child);
+			}
+		}
+	}
+	std::cout << "Department tree stats: " << std::endl;
+	std::cout << "Total number of departments " << total << std::endl;
+	std::cout << "Numbers of leaves " << leaves << std::endl;
+	std::cout << "Height of Tree " << height << std::endl;
 }

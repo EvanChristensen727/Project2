@@ -2,10 +2,13 @@
 #include <fstream>
 #include <sstream>
 
+using namespace std;
+
 FacilityHashTable::FacilityHashTable()
 {
     table.resize(HASHTABLE_SIZE);
     collisions = 0;
+    totalFacilities = 0;
 }
 
 int FacilityHashTable::HashFunc(string s) //done
@@ -40,7 +43,7 @@ bool FacilityHashTable::DataInTable(string f, bool c, bool m) //done
     {
         if (m)
         {
-            cout << "ID Not Found" << endl;
+            std::cout << "ID Not Found" << endl;
         }
         return false; //end here
     }
@@ -89,8 +92,40 @@ void FacilityHashTable::AddData(Facility d) //done
     bool equal;
     if (!DataInTable(d.GetFacilityID(), true, false) && index != -1) //if the data is not in the table (count collisions), then add it
     {
+        if (!CheckBuildings(d.GetBuildingName()))
+        {
+            cout << "ERROR: " << d.GetBuildingName() << " is not a real building." << endl;
+            return;
+        }
         table.at(index).push_back(d);
         cout << "\"" << d.GetFacilityID() << "\" added to hash table at index " << index << endl;
+        totalFacilities++;
+        //add to the list of pairs
+        for (list<pair<string,int>>::iterator it = categoryTrack.begin(); it != categoryTrack.end(); it++)
+        {
+            if ((*it).first.length() == d.GetCategory().length()) //save some time doing comparisons
+            {
+                equal = true;
+                for (int i = 0; i < (*it).first.length(); i++)
+                {
+                    if (toupper((*it).first[i]) != toupper(d.GetCategory()[i]))
+                    {
+                        equal = false;
+                        break; //saves more time on comparisons
+                    }
+                }
+                if (equal)
+                {
+                    (*it).second++;
+                    return; //alright cool its added get out
+                }                
+            }
+        }
+        //if it gets to here, that means the pair isnt in the thing, add it.
+        pair<string, int> p;
+        p.first = d.GetCategory();
+        p.second = 1;   
+        categoryTrack.push_back(p);
         return; //end here
     }
     cout << "ERROR: " << d.GetFacilityID() << " already exists in this hash table." << endl;
@@ -107,8 +142,8 @@ void FacilityHashTable::PrintTable() //done
             {
                 (*it).Print();
             }
+            cout << endl;
         }
-        cout << endl;
     }
     //cout << "Collisions: " << collisions << endl;
 }
@@ -218,6 +253,12 @@ bool FacilityHashTable::LoadFacilities(string fileName)
                 rejected++;
 				continue;
 			}
+            if (!CheckBuildings(b)) //if building is not there
+            {
+                cout << "WARNING! " << fileName << " at " << counter << " has invalid Building." << endl;
+                rejected++;
+				continue;
+            }
 			if(!DataInTable(f, false, false))
             {
                 Facility fac(f,n,b,c);
@@ -244,4 +285,161 @@ bool FacilityHashTable::LoadFacilities(string fileName)
 	cout << "Facilities rejected: " << rejected << endl;
 
 	return true;
+}
+
+bool FacilityHashTable::CheckBuildings(string bld)
+{
+    bool equal = true;
+    for (list<string>::iterator it = buildings.begin(); it != buildings.end(); it++)
+    {
+        if ((*it).length() == bld.length()) //save some time doing comparisons
+        {
+            equal = true;
+            for (int i = 0; i < (*it).length(); i++)
+            {
+                if (toupper((*it)[i]) != toupper(bld[i]))
+                {
+                    equal = false;
+                    break; //saves more time on comparisons
+                }
+            }
+            if (equal)
+            {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+void FacilityHashTable::LoadBuildings(list<string> l) //relatively simple, hard work is done for me
+{
+    buildings = l;
+} 
+
+void FacilityHashTable::SearchByName(string n) //the mother of all reused code
+{
+    string s;
+    s = StrTrim(n);
+    cout << "All facilities with name \"" << s << "\":\n" << endl;  
+    bool equal = false;
+    int count = 0;
+    for (int i = 0; i < HASHTABLE_SIZE; i++)
+    {   
+        if (!table.at(i).empty()) //skip empty table index
+        {
+            for (list<Facility>::iterator it = table.at(i).begin(); it != table.at(i).end(); it++) //go through potential chains
+            {
+                if ((*it).GetFacilityName().length() == s.length()) //save some time doing comparisons
+                {
+                    equal = true;
+                    for (int i = 0; i < (*it).GetFacilityName().length(); i++)
+                    {
+                        if (toupper((*it).GetFacilityName()[i]) != toupper(s[i]))
+                        {
+                            equal = false;
+                            break; //saves more time on comparisons
+                        }
+                    }
+                    if (equal)
+                    {
+                        count++;
+                        (*it).Print();
+                    }
+                }
+            }
+        }
+    }
+    if (count > 1)
+    {
+        cout << "\n" << count << " matches.\n" << endl;
+    }
+    else if (count == 1)
+    {
+        cout << "\n" << count << " match.\n" << endl;
+    }
+    else
+    {
+        cout << "\nNo matches.\n" << endl;
+    }
+}
+
+bool FacilityHashTable::SearchByCategory(string c, bool m) //the aunt of all reused code
+{
+    string s;
+    s = StrTrim(c);
+    if (m)
+        cout << "All facilities under the category \"" << s << "\":\n" << endl;  
+    bool equal = false;
+    int count = 0;
+    for (int i = 0; i < HASHTABLE_SIZE; i++)
+    {   
+        if (!table.at(i).empty()) //skip empty table index
+        {
+            for (list<Facility>::iterator it = table.at(i).begin(); it != table.at(i).end(); it++) //go through potential chains
+            {
+                if ((*it).GetCategory().length() == s.length()) //save some time doing comparisons
+                {
+                    equal = true;
+                    for (int i = 0; i < (*it).GetCategory().length(); i++)
+                    {
+                        if (toupper((*it).GetCategory()[i]) != toupper(s[i]))
+                        {
+                            equal = false;
+                            break; //saves more time on comparisons
+                        }
+                    }
+                    if (equal)
+                    {
+                        count++;
+                        if(m)
+                        {    
+                            (*it).Print();
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if (count > 1)
+    {
+        if (m)
+            cout << "\n" << count << " matches." << endl;
+        return true;
+    }
+    else if (count == 1)
+    {
+        if (m)
+            cout << "\n" << count << " match." << endl;
+        return true;
+    }
+    else
+    {
+        if (m)
+            cout << "\nNo matches." << endl;
+    }
+    return false;
+}
+
+void FacilityHashTable::CategoryReport()
+{
+    
+    cout << fixed << setprecision(1);
+    if (categoryTrack.empty())
+    {
+        cout << "No facilities available." << endl;
+    }
+    string lazyFix; //lol
+    for (list<pair<string,int>>::iterator it = categoryTrack.begin(); it != categoryTrack.end(); it++)
+    {
+        if ((*it).second > 1)
+        {
+            lazyFix = " Facilities, ";
+        }
+        else
+        {
+            lazyFix = " Facility, ";
+        }
+        cout << (*it).first << ": " << (*it).second << lazyFix << ((double)((*it).second * 100) / (double)totalFacilities) << "\% of total facilities." << endl;
+    }
 }

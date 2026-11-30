@@ -8,7 +8,7 @@ int main(int argc, char* argv[]){
   DepartmentTree department;
   FacilityHashTable facilities;
   //Logic for handling the command line argument for the data path
-  string dataPath = "../data/";
+  string dataPath = "./data/";
   if (argc > 1){
     dataPath = argv[1];
   }
@@ -16,15 +16,17 @@ int main(int argc, char* argv[]){
   campus_map.loadBuildings(dataPath);
   campus_map.loadConnections(dataPath);
   department.loadDepartment(dataPath + "departments.txt");
+  facilities.LoadBuildings(campus_map.copyBuildings()); //take the buildings that have been loaded in from line 16 <3
   facilities.LoadFacilities(dataPath + "facilities.txt");
 
   cout << endl;
   string choice = "0";
   int num = 439;
-  while (num != 0 && num != 10){
+  while (num != 0 && num != 18){
 
-    cout << endl << "Please choose an option from the directory: \n1) View all facilities\n2) Search facilities by ID \n3) View campus graph \n4) Display graph counts and degrees \n5) Find reachable buildings (BFS)" <<endl;
-    cout << "6) Add department \n7) Search department \n8) Display department hierarchy \n9) Run preorder traversal \n10) Exit\n\n";
+    cout << endl << "Please choose an option from the directory: \n1) View all facilities\n2) Search facility by ID \n3) Search facility by name \n4) Search facility by category \n5) View campus graph \n6) Display graph counts and degrees" << endl;
+    cout << "7) Find reachable buildings (BFS) \n8) Find shortest path (BFS) \n9) Add department \n10) Search Department \n11) Display department hierarchy \n12) Preorder traversal \n";
+    cout << "13) Postorder traversal \n14) Level-order traversal \n15) Department statistics \n16) Facility category report \n17) Graph connectivity report \n18) Exit\n";
     getline(cin, choice);
     cout << endl;
     try
@@ -55,17 +57,35 @@ int main(int argc, char* argv[]){
         }
         break;
       case 3:
+        //Search Facility by name
+        {
+        string fName;
+        cout << "Enter facility name:";
+        getline(cin, fName);
+        facilities.SearchByName(fName);
+        }
+        break;
+      case 4:
+        //Search facility by category
+        {
+        string fCat;
+        cout << "Enter facility category:";
+        getline(cin, fCat);
+        facilities.SearchByCategory(fCat, true); //true so that it prints messages
+        }
+        break;
+      case 5:
         //View Campus Graph
         campus_map.printAdjacencyList();
         break;
-      case 4:
+      case 6:
         //Display graph counts and degrees
         cout << "Number of paths: " << campus_map.getPaths() << endl;
         cout << "Number of buildings: " << campus_map.copyBuildings().size() << endl;
         cout << "Degrees: " << endl;
         campus_map.printDegrees();
         break;
-      case 5:
+      case 7:
         //Find Reachable buildings (BFS)
         {
           string building;
@@ -75,11 +95,30 @@ int main(int argc, char* argv[]){
 
         }  
         break;
-      case 6:{
+      case 8:
+        //Find shortest path (BFS)
+        {
+          string start, end;
+          cout << "Enter the starting building: ";
+          getline(cin, start);
+          cout << "Enter the destination building: ";
+          getline(cin, end);
+          cout << endl;
+          campus_map.printShortestPath(start, end);
+
+        }  
+        break;
+      case 9:{
 		string departmentName, parentName;
 		
 		cout << "Enter department name: ";
 		getline(cin, departmentName);
+
+		departmentName = campus_map.trimName(departmentName);
+		if(departmentName.empty()){
+			cout << "Department name is blank" << endl;
+			break;
+		}
 	     
 		if (!department.isEmpty()) {
 			cout << "Enter parent department: ";
@@ -98,7 +137,7 @@ int main(int argc, char* argv[]){
 	}
         //Add department
         break;
-      case 7:{
+      case 10:{
 		string departmentName;
 		cout << "Enter department name to search: ";
 		getline(cin, departmentName);
@@ -114,15 +153,35 @@ int main(int argc, char* argv[]){
 	     }
         //Search department
         break;
-      case 8:
+      case 11:
 	department.displayHierarchy();
         //Display department Hierarchy
         break;
-      case 9:
+      case 12:
         //Run preorder traversal
 	department.preorderTraversal();
         break;
-      case 10:
+      case 13:
+       //Run postorder traversal
+       department.postorderTraversal();
+        break;
+      case 14:
+        //Level order traversal
+	department.levelOrderTraversal();
+        break;
+      case 15:
+        //Department Statistics
+	department.statistics();
+        break;
+      case 16:
+        //Facility Category Report
+        facilities.CategoryReport();
+        break;
+      case 17:
+        //Graph connectivity report
+        campus_map.printConnectivityReport();
+        break;
+      case 18:
         //exit
         break;
       case 0:

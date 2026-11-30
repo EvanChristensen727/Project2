@@ -1,11 +1,25 @@
 Evan Christensen:
     -Owned: Campus.cpp/Campus.h
     -Shared: main.cpp 
+    -Reflection: I was in charge of the Campus class and the relevant main functions, and I believe that my code runs pretty well. I do not think that
+    it is anything that is revolutionary, but it works consistently and you can properly predict how the code will behave, with the functions being pretty
+    intuitive. I also think I had a good amount of helper functions that worked broadly, I remember at one point that the code that returns a copy of the
+    buildings list came in handy for the Facility class so that it could be determined if a building listed in the file existed or not.
 
 Eddie Najera:
     -Owned: Facility.h/Facility.cpp, FacilityHashTable.h/FacilityHashTable.cpp
     -Shared: main.cpp
+    -Reflection: I was in charge of the facility and the corrosponding hash table for it, and I'm pretty proud that I was able to get it and everything surronding it
+    working and working well. Lots of linear searching is unfortunately used because despite the instant access provided of the hash table, the hash table is only
+    hashed by the facility ID, so I cant use that if I'm searching by name or category, which is a limitation of the hash table in this use case. The code is a little
+    messy, and I think I could have put more comments to explain what's going on, but I believe most of the code is self explainatory.
 
 Blair Rush:
     -Owned DepartmentTree.h/DepartmentName.cpp, DepartmentTree.h/DepartmentTree.cpp
     -Shared main.cpp
+    -Reflections: I worked on the department node class and the tree of said nodes and there implementations for use in the program. I found most the work on the graph and traversal to be mostly simple, I struggle a little to visualize recursion but I managed. The most difficult task had nothing to do graphs and nodes, loading and curing the information from the file turned into the largest headache. Managing all the edge cases for how the user could incorrectly enter information on the file and in the program input lead to a increadbly large part of the code base.
+
+Code Review:
+Eddie reviewing Evan's Campus.cpp & Campus.h code.
+Overall well done code, comments are well placed and made the code easy to understand what the purpose of the following code block was. At most I found formatting kinda
+inconsistent in some regards with brackets and whitespace, and not using namespace std made some things look a little more messy, it's overall very good and very understandable.
