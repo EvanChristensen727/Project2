@@ -4,8 +4,10 @@
     #include <iostream>
     #include <vector>
     #include <list>
+    #include <utility> //pairs
     #include "Facility.h"
     #include <cctype>
+    #include <iomanip>
 
     const int HASHTABLE_SIZE = 50;
     using namespace std;
@@ -23,11 +25,14 @@
             bool CheckBuildings(string bld);            // check if building exists
             void LoadBuildings(list<string> l);         // read buildings from a pre-existing list of strings
             void SearchByName(string n);                // linear search by name, displays multiple matching results
-            void SearchByCategory(string c);            // linear search by category, displays multiple matching results
+            bool SearchByCategory(string c, bool m);            // linear search by category, displays multiple matching results, returns true if there is a category that matches, m controls messages
+            void CategoryReport();
         private:
-            vector<list<Facility>> table;
+            vector< list<Facility> > table;
             int collisions;
+            int totalFacilities;
             list<string> buildings;                     // list of buildings taken from Campus, makes sure that building actually exists.
+            list< pair<string,int> > categoryTrack;
     };
 
 

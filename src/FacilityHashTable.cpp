@@ -6,6 +6,7 @@ FacilityHashTable::FacilityHashTable()
 {
     table.resize(HASHTABLE_SIZE);
     collisions = 0;
+    totalFacilities = 0;
 }
 
 int FacilityHashTable::HashFunc(string s) //done
@@ -96,6 +97,7 @@ void FacilityHashTable::AddData(Facility d) //done
         }
         table.at(index).push_back(d);
         cout << "\"" << d.GetFacilityID() << "\" added to hash table at index " << index << endl;
+        totalFacilities++;
         return; //end here
     }
     cout << "ERROR: " << d.GetFacilityID() << " already exists in this hash table." << endl;
@@ -334,7 +336,7 @@ void FacilityHashTable::SearchByName(string n) //the mother of all reused code
     }
 }
 
-void FacilityHashTable::SearchByCategory(string c) //the aunt of all reused code
+bool FacilityHashTable::SearchByCategory(string c, bool m) //the aunt of all reused code
 {
     string s;
     s = StrTrim(c);
@@ -361,7 +363,10 @@ void FacilityHashTable::SearchByCategory(string c) //the aunt of all reused code
                     if (equal)
                     {
                         count++;
-                        (*it).Print();
+                        if(m)
+                        {    
+                            (*it).Print();
+                        }
                     }
                 }
             }
@@ -369,14 +374,25 @@ void FacilityHashTable::SearchByCategory(string c) //the aunt of all reused code
     }
     if (count > 1)
     {
-        cout << "\n" << count << " matches." << endl;
+        if (m)
+            cout << "\n" << count << " matches." << endl;
+        return true;
     }
     else if (count == 1)
     {
-        cout << "\n" << count << " match." << endl;
+        if (m)
+            cout << "\n" << count << " match." << endl;
+        return true;
     }
     else
     {
-        cout << "\nNo matches." << endl;
+        if (m)
+            cout << "\nNo matches." << endl;
     }
+    return false;
+}
+
+void FacilityHashTable::CategoryReport()
+{
+
 }
