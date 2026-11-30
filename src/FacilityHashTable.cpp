@@ -370,7 +370,8 @@ bool FacilityHashTable::SearchByCategory(string c, bool m) //the aunt of all reu
 {
     string s;
     s = StrTrim(c);
-    cout << "All facilities under the category \"" << s << "\":\n" << endl;  
+    if (m)
+        cout << "All facilities under the category \"" << s << "\":\n" << endl;  
     bool equal = false;
     int count = 0;
     for (int i = 0; i < HASHTABLE_SIZE; i++)
