@@ -1,0 +1,8 @@
+Hash Table:
+The hash table is a vector of lists, which allows for easy indexed access and the lists allow for the collision strategy of
+seperate chaining for potential collisions.
+The actual hash value for where the data goes in the table is by taking the ASCII value of the first letter in the ID, and
+then adding the number after it. And then that number gets the modulus function applied to it, with the second number being
+the table size, which is a constant number decided in the header file, being 50.
+If you were to hash Facility ID F010, the formula would be (70 + 10) % 50, so it would be indexed at 30.
+
