@@ -291,7 +291,6 @@ void FacilityHashTable::SearchByName(string n) //the mother of all reused code
 {
     string s;
     s = StrTrim(n);
-    cout << s << n << endl;
     cout << "All facilities with name \"" << s << "\":\n" << endl;  
     bool equal = false;
     int count = 0;
@@ -339,7 +338,6 @@ void FacilityHashTable::SearchByCategory(string c) //the aunt of all reused code
 {
     string s;
     s = StrTrim(c);
-    cout << s << c << endl;
     cout << "All facilities under the category \"" << s << "\":\n" << endl;  
     bool equal = false;
     int count = 0;
@@ -354,7 +352,7 @@ void FacilityHashTable::SearchByCategory(string c) //the aunt of all reused code
                     equal = true;
                     for (int i = 0; i < (*it).GetCategory().length(); i++)
                     {
-                        if (toupper((*it).GetCategory()[i]) != toupper(c[i]))
+                        if (toupper((*it).GetCategory()[i]) != toupper(s[i]))
                         {
                             equal = false;
                             break; //saves more time on comparisons
