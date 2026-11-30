@@ -123,7 +123,6 @@ void FacilityHashTable::AddData(Facility d) //done
         }
         //if it gets to here, that means the pair isnt in the thing, add it.
         pair<string, int> p;
-        cout << "hi! 5" << endl;
         p.first = d.GetCategory();
         p.second = 1;   
         categoryTrack.push_back(p);
