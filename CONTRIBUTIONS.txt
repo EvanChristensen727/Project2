@@ -13,3 +13,4 @@ Eddie Najera:
 Blair Rush:
     -Owned DepartmentTree.h/DepartmentName.cpp, DepartmentTree.h/DepartmentTree.cpp
     -Shared main.cpp
+    -Reflections: I worked on the department node class and the tree of said nodes and there implementations for use in the program. I found most the work on the graph and traversal to be mostly simple, I struggle a little to visualize recursion but I managed. The most difficult task had nothing to do graphs and nodes, loading and curing the information from the file turned into the largest headache. Managing all the edge cases for how the user could incorrectly enter information on the file and in the program input lead to a increadbly large part of the code base.
