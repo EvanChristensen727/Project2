@@ -98,6 +98,36 @@ void FacilityHashTable::AddData(Facility d) //done
         table.at(index).push_back(d);
         cout << "\"" << d.GetFacilityID() << "\" added to hash table at index " << index << endl;
         totalFacilities++;
+        //add to the list of pairs
+        if (SearchByCategory(d.GetCategory(), false))
+        {
+            for (list<pair<string,int>>::iterator it = categoryTrack.begin(); it != categoryTrack.end(); it++)
+            {
+                if ((*it).first.length() == d.GetCategory().length()) //save some time doing comparisons
+                {
+                    equal = true;
+                    for (int i = 0; i < (*it).first.length(); i++)
+                    {
+                        if (toupper((*it).first[i]) != toupper(d.GetCategory()[i]))
+                        {
+                            equal = false;
+                            break; //saves more time on comparisons
+                        }
+                    }
+                    if (equal)
+                    {
+                        (*it).second++;
+                    }
+                }
+            }
+        }
+        else
+        {
+            pair<string, int> p;
+            p.first = d.GetCategory();
+            p.second = 1;   
+            categoryTrack.push_back(p);
+        }
         return; //end here
     }
     cout << "ERROR: " << d.GetFacilityID() << " already exists in this hash table." << endl;
@@ -394,5 +424,23 @@ bool FacilityHashTable::SearchByCategory(string c, bool m) //the aunt of all reu
 
 void FacilityHashTable::CategoryReport()
 {
-
+    
+    cout << fixed << setprecision(1);
+    if (categoryTrack.empty())
+    {
+        cout << "No facilities available." << endl;
+    }
+    string lazyFix; //lol
+    for (list<pair<string,int>>::iterator it = categoryTrack.begin(); it != categoryTrack.end(); it++)
+    {
+        if ((*it).second > 1)
+        {
+            lazyFix = " Facilities, ";
+        }
+        else
+        {
+            lazyFix = " Facility, ";
+        }
+        cout << (*it).first << ": " << (*it).second << lazyFix << ((double)(*it).second / (double)totalFacilities) << "\% of total facilities." << endl;
+    }
 }

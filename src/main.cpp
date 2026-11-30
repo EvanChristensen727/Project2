@@ -175,6 +175,7 @@ int main(int argc, char* argv[]){
         break;
       case 16:
         //Facility Category Report
+        facilities.CategoryReport();
         break;
       case 17:
         //Graph connectivity report
