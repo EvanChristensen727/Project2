@@ -289,6 +289,7 @@ void FacilityHashTable::LoadBuildings(list<string> l) //relatively simple, hard 
 
 void FacilityHashTable::SearchByName(string n) //the mother of all reused code
 {
+    n = StrTrim(n);
     cout << "All facilities with name \"" << n << "\":\n" << endl;  
     bool equal = false;
     int count = 0;
@@ -334,6 +335,7 @@ void FacilityHashTable::SearchByName(string n) //the mother of all reused code
 
 void FacilityHashTable::SearchByCategory(string c) //the aunt of all reused code
 {
+    c = StrTrim(c);
     cout << "All facilities under the category \"" << c << "\":\n" << endl;  
     bool equal = false;
     int count = 0;
