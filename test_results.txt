@@ -16,6 +16,8 @@
 
 2) The program correctly handles collisions and can search for collided keys correctly
 
+3) The program can correctly return multiple facilities of the same name regardless of capitalization and beginning and ending white space.
+
 #10.3
 1) A BFS with an Unknown start prints a message saying that the start is unknown and does not run the BFS. An isolated building returns only itself as
 reachable. A fully connected graph returns all buildings (as well as distance)
@@ -48,4 +50,5 @@ for Campus and department commands.
 			Numbers of leaves 4
 			Height of Tree 2
 
-4) The connectivity report reports all buildings tied with the highest degree as well as any isolated buildings (buildings with a degree of 0)
+4) The connectivity report reports all buildings tied with the highest degree as well as any isolated buildings (buildings with a degree of 0), 
+additionally the category report doesn't account for capitalization difference when adding to the category, and can correctly return nothing for when there are no categories to report.
