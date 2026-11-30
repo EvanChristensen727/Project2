@@ -58,9 +58,22 @@ int main(int argc, char* argv[]){
         break;
       case 3:
         //Search Facility by name
+        {
+        string fName;
+        cout << "Enter facility name:";
+        getline(cin, fName);
+        facilities.SearchByName(fName);
+        }
         break;
       case 4:
         //Search facility by category
+        {
+        string fCat;
+        cout << "Enter facility category:";
+        getline(cin, fCat);
+        facilities.SearchByCategory(fCat);
+        }
+        break;
       case 5:
         //View Campus Graph
         campus_map.printAdjacencyList();
